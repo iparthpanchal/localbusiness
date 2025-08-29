@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block main %}
+
+<!-- Page Heading Section Start -->
+<div class="page-heading-section section bg-parallax" data-bg-image="/static/assets/images/bg/bg-1.jpg" data-overlay="50">
+    <div class="container">
+        <div class="page-heading-content text-center">
+            <h3 class="title">{{ job.0.name }}</h3>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                <li class="active">&nbsp; /&nbsp;Businesses Details</li>
+            </ol>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Jobs Start -->
+<div class="section section-padding">
+    <div class="container">
+        <div class="row mb-n5">
+            <div class="col-lg-8 col-12 mb-5 pe-lg-5">
+                <div class="job-list-details">
+                    <div class="job-details-head row mx-0">
+                        <div class="company-logo col-auto">
+                            <img src="{{ job.0.photos_sample.0.photo_url }}" alt="Company Logo" width="100%">
+                        </div>
+                    </div>
+                    <div class="job-details-body">
+                        <h6 class="mb-3">Summary</h6>
+                        <p>{{ job.0.owner_name }}</p>
+                        <p>visit on : {{ job.0.website }}</p>
+
+                        <h6 class="mb-3 mt-4">Address</h6>
+                        <ul>
+                            <li>{{ job.0.full_address }}</li>
+                            <li>{{ job.0.phone_number }}</li>
+                        </ul>
+                        <hr>
+
+                        <div class="container">
+                            <div class="row">
+                                 <div class="inner">
+                                    <h6 class="title">Location</h6>
+                                                      <!-- Google Map Area Start -->
+                                     <div class="job-location-map">
+    <iframe
+        src="https://www.google.com/maps?q={{ latitude }},{{ longitude }}&z=15&output=embed"
+        width="100%"
+        height="300"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy">
+    </iframe>
+</div>
+
+                                    <!-- End of Google Map Area -->
+
+                                </div>
+                            </div>
+                            <div class="row">
+                                {% if reviews %}
+                                    {% for review in reviews %}
+                                        <ul style="list-style-type:none;">
+                                            <li>
+                                                <img src="{{ review.review_photos.0 }}" style="width:100px; height:100px;" />
+                                            </li>
+                                            <li>{{ review.author_name }}</li>
+                                            <li>{{ review.review_text }}</li>
+                                            <li>Rating: {{ review.rating }}</li>
+
+                                            <!-- Ratings Bar -->
+                                            <li>
+                                                <div style="background-color: #e0e0e0; border-radius: 5px; width: 100%; max-width: 200px; height: 20px; position: relative; margin-bottom: 5px;">
+                                                    <div style="background-color: #4CAF50; height: 100%; border-radius: 5px; width: {{ review.rating|floatformat:1|divisibleby:5|floatformat:2 }}%;">
+                                                    </div>
+                                                </div>
+                                            </li>
+
+                                            <li>Date & Time: {{ review.review_datetime_utc }}</li>
+                                        </ul>
+                                        <hr>
+                                    {% endfor %}
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Job Sidebar Wrap Start -->
+            <div class="col-lg-4 col-12 mb-5">
+                <div class="sidebar-wrap">
+
+                    <!-- Sidebar (Job Overview) Start -->
+                    <div class="sidebar-widget">
+                        <div class="inner">
+                            <ul class="job-overview list-unstyled">
+                                <li><h3><b>{{ job.0.name }}</b></h3></li>
+                                <li><h6>{{ job.0.type }}</h6></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-widget">
+                        <div class="inner">
+                            <ul class="job-overview list-unstyled">
+                                <li class="badge bg-success">{{ job.0.opening_status }}</li>
+                                <li><strong>Rating :</strong> {{ job.0.rating }}</li>
+                                <li><strong>Review count :</strong> {{ job.0.review_count }}</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-widget">
+                        <div class="inner">
+                            <h6 class="title">Address</h6>
+                            <ul class="job-overview list-unstyled">
+                                <li><strong>Street :</strong> {{ job.0.street_address }}</li>
+                                <li><strong>Apartment :</strong> {{ job.0.district }}</li>
+                                <li><strong>City :</strong> {{ job.0.city }}</li>
+                                <li><strong>State :</strong> {{ job.0.state }}</li>
+                                <li><strong>Country :</strong> {{ job.0.country }}</li>
+                                <li><strong>Zipcode :</strong> {{ job.0.zipcode }}</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-widget">
+                        <div class="inner">
+                            <h6 class="title">Working Hours</h6>
+                            <ul class="job-overview list-unstyled">
+                                <li><strong>Monday </strong> : {{ hours.Monday.0 }}</li>
+                                <li><strong>Tuesday </strong> : {{ hours.Tuesday.0 }}</li>
+                                <li><strong>Wednesday </strong> : {{ hours.Wednesday.0 }}</li>
+                                <li><strong>Thursday </strong> : {{ hours.Thursday.0 }}</li>
+                                <li><strong>Friday </strong> : {{ hours.Friday.0 }}</li>
+                                <li><strong>Saturday </strong> : {{ hours.Saturday.0 }}</li>
+                                <li><strong>Sunday </strong> : {{ hours.Sunday.0 }}</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Job Sidebar Wrap End -->
+
+        </div>
+    </div>
+</div>
+<!-- Recent Jobs End -->
+
+{% endblock %}

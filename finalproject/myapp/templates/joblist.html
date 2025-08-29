@@ -1,0 +1,83 @@
+{%extends 'base.html'%}
+{%load static%}
+{%block main%}
+
+    <!-- Page Heading Section Start -->
+    <div class="page-heading-section section bg-parallax" data-bg-image="" data-overlay="50">
+        <div class="container">
+            <div class="page-heading-content text-center">
+                <h3 class="title">Browse Business</h3>
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="active">&nbsp; /&nbsp;All Businesses List</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+    <!-- Page Heading Section End -->
+
+
+    <!-- Recent Jobs Start -->
+    <div class="section section-padding">
+        <div class="container">
+            <div class="row mb-n5">
+
+                    <!-- Job Sidebar Wrap Start -->
+<!--                <div class="col-lg-4 col-12 mb-5">-->
+<!--                    <div class="sidebar-wrap">-->
+<!--                        &lt;!&ndash; Sidebar (Search) Start &ndash;&gt;-->
+<!--                        <div class="sidebar-widget">-->
+<!--                            <div class="inner">-->
+<!--                                <h6 class="title">Search Keywords</h6>-->
+<!--                                <form action="#">-->
+<!--                                    <input type="text" placeholder="e.g. web design">-->
+<!--                                </form>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                        &lt;!&ndash; Sidebar (Search) End &ndash;&gt;-->
+<!--                    </div>-->
+<!--                </div>-->
+                <!-- Job Sidebar Wrap End -->
+
+                <div class="col-lg-12 col-12 mb-5 pe-lg-5">
+                <div class="sidebar-widget">
+                        <div class="inner">
+                            <h6 class="title">Search Keywords</h6>
+                            <form action="#">
+                                <input type="text" placeholder="e.g. web design">
+                            </form>
+                        </div>
+                    </div>
+                    <!-- Job List Wrap Start -->
+                    <div class="job-list-wrap">
+                        <!-- Job List Start -->
+                        {%if jobdata %}
+                            {%for job in jobdata%}
+                                <a href="jobsingle/{{job.business_id}}" class="job-list row">
+                                    <div class="company-logo col-auto">
+                                        <img src="{{job.photos_sample.0.photo_url}}" alt="Company Logo" width="200px">
+                                    </div>
+                                    <div class="salary-type col-auto order-sm-3">
+                                        <span class="salary-range">{{job.rating}}</span>
+                                        <span class="badge bg-success">{{job.opening_status}}</span>
+                                    </div>
+                                    <div class="content col">
+                                        <h6 class="title">{{job.name}}</h6>
+                                        <ul class="meta">
+                                            <li><strong class="text-primary">{{job.type}}</strong></li>
+                                            <li><i class="fa fa-map-marker"></i>{{job.street_address}}</li>
+                                        </ul>
+                                    </div>
+                                </a>
+                            {%endfor%}
+                        {%else%}
+                            <h1>No Data Found!</h1>
+                        {%endif%}
+                        <!-- Job List Start -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Recent Jobs End -->
+
+{%endblock%}
